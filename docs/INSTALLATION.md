@@ -26,6 +26,8 @@ The runtime architecture must match the Windows PowerShell process used for extr
 
 Installing the Crystal Reports designer alone may not install the embeddable .NET runtime required by this project.
 
+Review the [runtime compatibility matrix](COMPATIBILITY.md) for confirmed and expected configurations. If your configuration is not listed, use a nonconfidential report for the first test and share the result through GitHub Issues.
+
 ## Determine runtime architecture
 
 Installed 64-bit products:
