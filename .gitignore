@@ -1,0 +1,25 @@
+# Build output
+dist/*
+!dist/.gitkeep
+
+# Extracted report metadata and source reports
+*.rpt
+*.metadata.json
+*.metadata.txt
+crystal-metadata/
+
+# Sensitive/local files
+*.log
+*.tmp
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# PowerShell module/package caches
+*.nupkg
+packages/
