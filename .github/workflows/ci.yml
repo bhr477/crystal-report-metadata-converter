@@ -56,7 +56,7 @@ jobs:
         run: .\build\Build-App.ps1
 
       - name: Upload portable build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CrystalReportMetadataConverter-portable
           path: |
