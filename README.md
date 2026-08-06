@@ -11,6 +11,10 @@ The exported metadata can help developers, analysts, documentation teams, and AI
 
 > This project extracts report definitions. It does **not** automatically convert a Crystal Report into a Power BI `.pbix` file.
 
+![Crystal Report Metadata Converter desktop interface](docs/images/crystal-report-metadata-converter-gui.png)
+
+*Desktop interface with report selection, output-folder selection, Crystal runtime architecture detection, conversion progress, and diagnostic logging.*
+
 ## Why this project exists
 
 Crystal Reports files use a proprietary binary format. Uploading an `.rpt` to an AI tool or opening it with a normal text editor usually does not reveal the report's tables, formulas, parameters, sections, or subreports.
@@ -55,6 +59,8 @@ See [Output schema](docs/OUTPUT-SCHEMA.md) for details.
   - 64-bit Crystal runtime → select **64-bit**.
 
 The SAP runtime is not bundled and must be installed separately under its own license.
+
+See [Runtime compatibility](docs/COMPATIBILITY.md) for confirmed and expected runtime combinations.
 
 ## Install from a release
 

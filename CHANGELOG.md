@@ -27,3 +27,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Portable EXE build using PS2EXE.
 - Windows installer build using Inno Setup 6.
 - Public documentation, issue templates, CI, and tagged-release automation.
+- GUI screenshot and Crystal runtime compatibility documentation.
+- Reproducible PS2EXE and PSScriptAnalyzer build-tool versions.

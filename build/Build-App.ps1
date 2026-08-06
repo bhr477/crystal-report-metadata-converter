@@ -18,6 +18,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$ps2exeVersion = '1.0.18'
 
 if ($PSVersionTable.PSEdition -ne 'Desktop') {
     throw 'Run this build with Windows PowerShell 5.1, not PowerShell 7.'
@@ -39,19 +40,23 @@ foreach ($requiredFile in @($guiSource, $engineSource, $installerScript)) {
 
 [IO.Directory]::CreateDirectory($distDirectory) | Out-Null
 
-if (-not (Get-Module -ListAvailable -Name ps2exe)) {
-    Write-Host 'The ps2exe build module is not installed.' -ForegroundColor Yellow
-    Write-Host 'Installing ps2exe for the current Windows user...'
+$ps2exeModule = Get-Module -ListAvailable -Name ps2exe |
+    Where-Object { $_.Version -eq [version]$ps2exeVersion } |
+    Select-Object -First 1
+
+if ($null -eq $ps2exeModule) {
+    Write-Host "The required ps2exe $ps2exeVersion build module is not installed." -ForegroundColor Yellow
+    Write-Host "Installing ps2exe $ps2exeVersion for the current Windows user..."
 
     if (-not (Get-PackageProvider -Name NuGet -ListAvailable -ErrorAction SilentlyContinue)) {
         Install-PackageProvider -Name NuGet -Scope CurrentUser -Force | Out-Null
     }
 
     Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
-    Install-Module -Name ps2exe -Scope CurrentUser -Force
+    Install-Module -Name ps2exe -RequiredVersion $ps2exeVersion -Scope CurrentUser -Force
 }
 
-Import-Module ps2exe -Force
+Import-Module ps2exe -RequiredVersion $ps2exeVersion -Force
 
 if (Test-Path -LiteralPath $exePath) {
     Remove-Item -LiteralPath $exePath -Force
